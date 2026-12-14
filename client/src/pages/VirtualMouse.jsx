@@ -114,7 +114,7 @@ function VirtualMouse() {
     }
 
     const s = settingsRef.current;
-    const g = detectGesture(lm, (0.16 + s.gestureSensitivity * 0.02) / 10);
+    const g = detectGesture(lm, (0.30 + s.gestureSensitivity * 0.02) / 10);
     const now = Date.now();
 
     // Count gesture usage when the gesture changes
@@ -150,7 +150,15 @@ function VirtualMouse() {
       const y = lm[8].y;
       if (lastScrollYRef.current !== null && scrollAreaRef.current) {
         const delta = y - lastScrollYRef.current;
-        if (Math.abs(delta) > 0.002) scrollAreaRef.current.scrollTop += delta * 1200;
+        if (Math.abs(delta) > 0.002) {
+  const area = scrollAreaRef.current;
+  const p = prevCursorRef.current;
+  if (p && area.contains(document.elementFromPoint(p.x, p.y))) {
+    area.scrollTop += delta * 1200;
+  } else {
+    window.scrollBy(0, delta * 2000);
+  }
+}
       }
       lastScrollYRef.current = y;
     } else {

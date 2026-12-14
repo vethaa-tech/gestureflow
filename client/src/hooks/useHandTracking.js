@@ -50,7 +50,7 @@ export default function useHandTracking(onResults) {
       video.srcObject = stream;
       await video.play();
 
-      const hands = new Hands({
+      const hands = new window.Hands({
         locateFile: (file) =>
           `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`,
       });
@@ -70,7 +70,7 @@ export default function useHandTracking(onResults) {
       });
       handsRef.current = hands;
 
-      const camera = new Camera(video, {
+      const camera = new window.Camera(video, {
         onFrame: async () => {
           if (handsRef.current) {
             await handsRef.current.send({ image: video });
